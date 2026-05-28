@@ -1,0 +1,15 @@
+---
+- name: Remove app
+  hosts: local
+  become: yes
+  
+  tasks:
+    - name: Stop and remove container
+      docker_container:
+        name: ansible-nginx
+        state: absent
+    
+    - name: Stop nginx service
+      systemd:
+        name: nginx
+        state: stopped

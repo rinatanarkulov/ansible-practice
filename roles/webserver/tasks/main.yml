@@ -1,0 +1,17 @@
+---
+- name: Install Nginx
+  apt:
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name: Deploy custom config
+  template:
+    src: nginx-site.conf.j2
+    dest: /etc/nginx/sites-available/default
+  notify: Restart Nginx
+
+- name: Deploy homepage
+  template:
+    src: index.html.j2
+    dest: /var/www/html/index.html

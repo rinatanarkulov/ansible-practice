@@ -1,0 +1,7 @@
+---
+- name: Configure web server
+  hosts: local
+  become: yes
+  
+  roles:
+    - webserver

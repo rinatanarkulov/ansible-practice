@@ -1,0 +1,4 @@
+---
+web_port: 8890
+server_name: localhost
+site_title: "My Ansible Server"

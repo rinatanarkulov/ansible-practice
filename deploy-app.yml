@@ -1,0 +1,29 @@
+---
+- name: Deploy containerized app
+  hosts: local
+  become: yes
+  
+  tasks:
+    - name: Ensure Docker is installed
+      apt:
+        name: docker.io
+        state: present
+    
+    - name: Ensure Docker is running
+      systemd:
+        name: docker
+        state: started
+        enabled: yes
+    
+    - name: Pull nginx image
+      docker_image:
+        name: nginx
+        source: pull
+    
+    - name: Run nginx container
+      docker_container:
+        name: ansible-nginx
+        image: nginx
+        state: started
+        ports:
+          - "8889:80"
